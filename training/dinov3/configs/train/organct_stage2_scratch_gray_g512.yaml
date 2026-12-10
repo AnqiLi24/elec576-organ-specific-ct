@@ -1,0 +1,167 @@
+MODEL:
+  META_ARCHITECTURE: OrganctSSLMetaArch
+
+compute_precision:
+  param_dtype: bf16
+  reduce_dtype: fp32
+  sharding_strategy: SHARD_GRAD_OP
+
+train:
+  batch_size_per_gpu: 64
+  report_to: wandb
+  log_period: 10
+  wandb_log_period: 10
+  wandb_project: organct-dinov3-stage2
+  wandb_group: scratch-gray-g512-seen18-negquery-nulloffset
+  wandb_tags: stage2,scratch,gray,g512,l112,seen18,core70,candidate30,pos75,negquery15,nulloffset10,emptymask,mass025,target1pct,bbox75,flipnone,jointwarmup12500,factorized,alpha0p13,mom0p992,steps200k
+  wandb_run_name: stage2-scratch-gray-t99999-g512l112-seen18-c70p30-pos75-negq15-null10-mass025-target1pct-bbox75-none-w0-jw12500-blr1e-4-nlr2e-4-factorized-a0p13-m0p992-s200k-bs64
+  dataset_path: CTRateOrganH5:csv_path=/path/to/cache/CTRATE/organct_stage1_hu_seg_h5_512_1mm_3plane/manifests/train.csv:root=/path/to/cache/CTRATE/organct_stage1_hu_seg_h5_512_1mm_3plane:sidecar_root=/path/to/outputs/organct-dinov3/stage2_index_exact_v1:split=train:plane_weights=0.5,0.25,0.25:handle_cache_size=8
+  output_dir: .
+  num_workers: 8
+  iteration_offset: 0
+  max_iter: 200000
+  OFFICIAL_EPOCH_LENGTH: 1250
+  cache_dataset: false
+  checkpointing: true
+  checkpointing_full: false
+  compile: true
+  cudagraphs: false
+  sharded_eval_checkpoint: false
+  export_final_teacher: true
+  teacher_checkpoint_period: 25000
+
+student:
+  arch: vit_large
+  patch_size: 16
+  drop_path_rate: 0.1
+  layerscale: 1.0e-05
+  pretrained_weights: ""
+  ffn_layer: mlp
+  ffn_ratio: 4.0
+  qkv_bias: true
+  proj_bias: true
+  ffn_bias: true
+  norm_layer: layernormbf16
+  n_storage_tokens: 4
+  mask_k_bias: true
+  in_chans: 3
+  pos_embed_type: rope
+  pos_embed_rope_base: 100.0
+  pos_embed_rope_normalize_coords: separate
+  pos_embed_rope_rescale_coords: 2.0
+  pos_embed_rope_dtype: fp32
+  resume_from_teacher_chkpt: /path/to/outputs/organct-dinov3/phase_b/gray_from_g256_lr5e-5_i74999_g512_lr1e-5_s50000_total125k_bs64/eval/training_99999/teacher_checkpoint.pth
+
+teacher:
+  momentum_teacher: 0.992
+  final_momentum_teacher: 1.0
+  warmup_teacher_temp: 0.07
+  teacher_temp: 0.07
+  warmup_teacher_temp_epochs: 0
+
+dino:
+  loss_weight: 1.0
+  koleo_loss_weight: 0.1
+  head_n_prototypes: 65536
+  head_hidden_dim: 2048
+  head_bottleneck_dim: 256
+
+ibot:
+  loss_weight: 1.0
+  mask_sample_probability: 0.5
+  mask_ratio_min_max: [0.1, 0.5]
+  separate_head: true
+  head_n_prototypes: 65536
+  head_hidden_dim: 2048
+  head_bottleneck_dim: 256
+
+gram:
+  use_loss: false
+
+organct:
+  num_organs: 18
+  conditioner_alpha_init: 0.13
+  # Per-rank batches use exact rounded proportions. Negative queries are
+  # selected only from concepts absent on the complete foreground slice.
+  negative_query_probability: 0.15
+  no_offset_probability: 0.10
+  negative_mask_loss_weight: 1.0
+  negative_mask_mass_weight: 0.25
+  mask_prediction_weight: 1.0
+  mask_prediction_bce_weight: 1.0
+  mask_prediction_dice_weight: 1.0
+  decoder_only_warmup_steps: 0
+  joint_warmup_steps: 12500
+  warmup_new_module_lr: 2.0e-04
+  backbone_lr: 1.0e-04
+  backbone_min_lr: 1.0e-06
+  new_module_lr: 2.0e-04
+  new_module_min_lr: 1.0e-05
+  min_global_target_fraction: 0.01
+  min_local_target_fraction: 0.03
+  min_global_bbox_coverage: 0.75
+  min_global_target_pixels: 32
+  min_local_target_pixels: 8
+  target_crop_retries: 24
+
+optim:
+  epochs: 160
+  optimizer: adamw
+  lr: 1.0e-04
+  min_lr: 1.0e-06
+  warmup_epochs: 0
+  weight_decay: 0.04
+  weight_decay_end: 0.4
+  scaling_rule: none
+  layerwise_decay: 0.9
+  patch_embed_lr_mult: 0.2
+  clip_grad: 3.0
+  freeze_last_layer_epochs: 0
+
+crops:
+  global_crops_size: 512
+  local_crops_size: 112
+  global_crops_scale: [0.32, 1.0]
+  local_crops_scale: [0.05, 0.32]
+  local_crops_number: 8
+  horizontal_flips: false
+  gram_teacher_crops_size: null
+
+ct:
+  enabled: true
+  # Upload crop sheets and GT/student/EMA mask comparisons at the visualization period.
+  wandb_media: true
+  visualization_period: 1250
+  input_mode: grayscale
+  augmentation_profile: native_rgb
+  flip_mode: none
+  plane_sampling:
+    axial: 0.50
+    coronal: 0.25
+    sagittal: 0.25
+  windows:
+    grayscale: [-1000.0, 1000.0]
+    lung: [-1000.0, 400.0]
+    soft: [-160.0, 240.0]
+    wide: [-1000.0, 1500.0]
+    bone: [-500.0, 1500.0]
+  window_jitter:
+    center_hu: 0.0
+    width_fraction: 0.0
+  photometric:
+    brightness: 0.2
+    contrast: 0.2
+    gamma_range: [0.8, 1.2]
+  padding_hu: -1024.0
+  min_slice_body_fraction: 0.01
+  min_body_fraction: 0.05
+  body_threshold_hu: -900.0
+  crop_retries: 24
+
+evaluation:
+  eval_period_iterations: 50000
+
+checkpointing:
+  period: 1250
+  max_to_keep: 3
+  keep_every: 25000

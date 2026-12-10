@@ -1,0 +1,234 @@
+{
+  "bitorder": "little",
+  "complete": true,
+  "concept_set": "organs17_clinical",
+  "concepts": [
+    {
+      "group": "core",
+      "id": 0,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 64,
+      "name": "spleen",
+      "raw_labels": [
+        1
+      ]
+    },
+    {
+      "group": "core",
+      "id": 1,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 64,
+      "name": "kidneys",
+      "raw_labels": [
+        2,
+        3,
+        23,
+        24
+      ]
+    },
+    {
+      "group": "core",
+      "id": 2,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 256,
+      "name": "liver",
+      "raw_labels": [
+        5
+      ]
+    },
+    {
+      "group": "core",
+      "id": 3,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 64,
+      "name": "stomach",
+      "raw_labels": [
+        6
+      ]
+    },
+    {
+      "group": "core",
+      "id": 4,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 32,
+      "name": "pancreas",
+      "raw_labels": [
+        7
+      ]
+    },
+    {
+      "group": "core",
+      "id": 5,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 256,
+      "name": "lungs",
+      "raw_labels": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "group": "core",
+      "id": 6,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 32,
+      "name": "esophagus",
+      "raw_labels": [
+        15
+      ]
+    },
+    {
+      "group": "core",
+      "id": 7,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 32,
+      "name": "trachea",
+      "raw_labels": [
+        16
+      ]
+    },
+    {
+      "group": "core",
+      "id": 8,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 256,
+      "name": "intestine",
+      "raw_labels": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "group": "core",
+      "id": 9,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 256,
+      "name": "heart",
+      "raw_labels": [
+        51
+      ]
+    },
+    {
+      "group": "core",
+      "id": 10,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 64,
+      "name": "aorta",
+      "raw_labels": [
+        52
+      ]
+    },
+    {
+      "group": "candidate",
+      "id": 11,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 32,
+      "name": "adrenal_glands",
+      "raw_labels": [
+        8,
+        9
+      ]
+    },
+    {
+      "group": "candidate",
+      "id": 12,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 32,
+      "name": "thyroid_gland",
+      "raw_labels": [
+        17
+      ]
+    },
+    {
+      "group": "candidate",
+      "id": 13,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 256,
+      "name": "paraspinal_muscles",
+      "raw_labels": [
+        86,
+        87
+      ]
+    },
+    {
+      "group": "candidate",
+      "id": 14,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 256,
+      "name": "ribs",
+      "raw_labels": [
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "group": "candidate",
+      "id": 15,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 64,
+      "name": "thoracic_vertebrae",
+      "raw_labels": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "group": "candidate",
+      "id": 16,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 64,
+      "name": "shoulder_girdle",
+      "raw_labels": [
+        71,
+        72,
+        73,
+        74
+      ]
+    }
+  ],
+  "manifest": "/path/to/cache/CTRATE/organct_stage1_hu_seg_h5_512_1mm_3plane/manifests/train.csv",
+  "manifest_sha256": "1a773ea821a0137df445cb6c121568bd4e3cb93be4dbd2f3810c64edc2de7993",
+  "n_slices": 512,
+  "planes": [
+    "axial",
+    "coronal",
+    "sagittal"
+  ],
+  "shape": [
+    47106,
+    17,
+    3
+  ],
+  "version": "organct_stage2_eligible_slice_bitmap_v2",
+  "volumes": 47106
+}

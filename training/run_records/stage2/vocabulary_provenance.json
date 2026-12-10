@@ -1,0 +1,219 @@
+{
+  "concept_set": "organs17_clinical",
+  "concepts": [
+    {
+      "id": 0,
+      "min_output_mask_pixels": 12,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 64,
+      "name": "spleen",
+      "raw_labels": [
+        1
+      ]
+    },
+    {
+      "id": 1,
+      "min_output_mask_pixels": 12,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 64,
+      "name": "kidneys",
+      "raw_labels": [
+        2,
+        3,
+        23,
+        24
+      ]
+    },
+    {
+      "id": 2,
+      "min_output_mask_pixels": 16,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 256,
+      "name": "liver",
+      "raw_labels": [
+        5
+      ]
+    },
+    {
+      "id": 3,
+      "min_output_mask_pixels": 12,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 64,
+      "name": "stomach",
+      "raw_labels": [
+        6
+      ]
+    },
+    {
+      "id": 4,
+      "min_output_mask_pixels": 8,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 32,
+      "name": "pancreas",
+      "raw_labels": [
+        7
+      ]
+    },
+    {
+      "id": 5,
+      "min_output_mask_pixels": 16,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 256,
+      "name": "lungs",
+      "raw_labels": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "id": 6,
+      "min_output_mask_pixels": 8,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 32,
+      "name": "esophagus",
+      "raw_labels": [
+        15
+      ]
+    },
+    {
+      "id": 7,
+      "min_output_mask_pixels": 8,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 32,
+      "name": "trachea",
+      "raw_labels": [
+        16
+      ]
+    },
+    {
+      "id": 8,
+      "min_output_mask_pixels": 16,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 256,
+      "name": "intestine",
+      "raw_labels": [
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": 9,
+      "min_output_mask_pixels": 16,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 256,
+      "name": "heart",
+      "raw_labels": [
+        51
+      ]
+    },
+    {
+      "id": 10,
+      "min_output_mask_pixels": 12,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 64,
+      "name": "aorta",
+      "raw_labels": [
+        52
+      ]
+    },
+    {
+      "id": 11,
+      "min_output_mask_pixels": 8,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 32,
+      "name": "adrenal_glands",
+      "raw_labels": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": 12,
+      "min_output_mask_pixels": 8,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 32,
+      "name": "thyroid_gland",
+      "raw_labels": [
+        17
+      ]
+    },
+    {
+      "id": 13,
+      "min_output_mask_pixels": 16,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 256,
+      "name": "paraspinal_muscles",
+      "raw_labels": [
+        86,
+        87
+      ]
+    },
+    {
+      "id": 14,
+      "min_output_mask_pixels": 16,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 256,
+      "name": "ribs",
+      "raw_labels": [
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "id": 15,
+      "min_output_mask_pixels": 12,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 64,
+      "name": "thoracic_vertebrae",
+      "raw_labels": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "id": 16,
+      "min_output_mask_pixels": 12,
+      "min_relative_slice_area": 0.02,
+      "min_slice_pixels": 64,
+      "name": "shoulder_girdle",
+      "raw_labels": [
+        71,
+        72,
+        73,
+        74
+      ]
+    }
+  ],
+  "sidecar_metadata_sha256": "387ababb8abfd0808be9d3fb1fe319a35b8d07dc2bcfdf1bce235eb02f99ba84",
+  "sidecar_root": "/path/to/outputs/organct-dinov3/stage2_index_organs17_clinical_v1"
+}

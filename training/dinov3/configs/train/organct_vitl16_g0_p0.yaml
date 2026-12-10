@@ -1,0 +1,141 @@
+MODEL:
+  META_ARCHITECTURE: SSLMetaArch
+
+compute_precision:
+  param_dtype: bf16
+  reduce_dtype: fp32
+  sharding_strategy: SHARD_GRAD_OP
+
+train:
+  batch_size_per_gpu: 64
+  report_to: wandb
+  log_period: 10
+  wandb_log_period: 10
+  wandb_project: organct-stage1
+  wandb_group: organct-stage1-vitl16
+  wandb_tags: stage1,g0,p0,global256
+  wandb_run_name: organct-stage1-g0-p0-256
+  dataset_path: CTRateHUCSV:csv_path=/path/to/cache/CTRATE/organct_stage1_hu_seg_h5_512_1mm_3plane/manifests/train.csv:root=/path/to/cache/CTRATE/organct_stage1_hu_seg_h5_512_1mm_3plane:split=train:volume_layout=DHW:require_int16=true
+  output_dir: .
+  num_workers: 8
+  OFFICIAL_EPOCH_LENGTH: 1250
+  cache_dataset: false
+  checkpointing: true
+  checkpointing_full: false
+  compile: true
+  cudagraphs: false
+  sharded_eval_checkpoint: false
+  export_final_teacher: true
+  teacher_checkpoint_period: 12500
+
+# Backbone-only warm start. DINO/iBOT heads are initialized from scratch and
+# the EMA teacher is copied from the complete initialized student.
+student:
+  arch: vit_large
+  patch_size: 16
+  drop_path_rate: 0.1
+  layerscale: 1.0e-05
+  pretrained_weights: /path/to/code/headCT/weights/dinov3-vitl16-pretrain-lvd1689m/model.safetensors
+  ffn_layer: mlp
+  ffn_ratio: 4.0
+  qkv_bias: true
+  proj_bias: true
+  ffn_bias: true
+  norm_layer: layernormbf16
+  n_storage_tokens: 4
+  mask_k_bias: true
+  in_chans: 3
+  pos_embed_type: rope
+  pos_embed_rope_base: 100.0
+  pos_embed_rope_normalize_coords: separate
+  pos_embed_rope_rescale_coords: 2.0
+  pos_embed_rope_dtype: fp32
+  resume_from_teacher_chkpt: ""
+
+teacher:
+  momentum_teacher: 0.994
+  final_momentum_teacher: 1.0
+  warmup_teacher_temp: 0.04
+  teacher_temp: 0.07
+  warmup_teacher_temp_epochs: 30
+
+# Default Stage 1 representation: one grayscale HU rendering replicated to
+# RGB, followed by the native DINOv3 natural-image augmentation recipe.
+# Keep the native SSL objectives. Gram is a later Stage 1 phase.
+dino:
+  loss_weight: 1.0
+  koleo_loss_weight: 0.1
+  head_n_prototypes: 65536
+  head_hidden_dim: 2048
+  head_bottleneck_dim: 256
+
+ibot:
+  loss_weight: 1.0
+  mask_sample_probability: 0.5
+  mask_ratio_min_max: [0.1, 0.5]
+  separate_head: true
+  head_n_prototypes: 65536
+  head_hidden_dim: 2048
+  head_bottleneck_dim: 256
+
+gram:
+  use_loss: false
+
+optim:
+  epochs: 100
+  optimizer: adamw
+  lr: 2.0e-05
+  min_lr: 1.0e-06
+  warmup_epochs: 5
+  weight_decay: 0.04
+  weight_decay_end: 0.4
+  scaling_rule: none
+  layerwise_decay: 0.9
+  patch_embed_lr_mult: 0.2
+  clip_grad: 3.0
+  freeze_last_layer_epochs: 1
+
+crops:
+  global_crops_size: 256
+  local_crops_size: 112
+  global_crops_scale: [0.32, 1.0]
+  local_crops_scale: [0.05, 0.32]
+  local_crops_number: 8
+  horizontal_flips: false
+  gram_teacher_crops_size: null
+
+ct:
+  enabled: true
+  visualization_period: 1250
+  input_mode: grayscale
+  augmentation_profile: native_rgb
+  flip_mode: none
+  plane_sampling:
+    axial: 0.50
+    coronal: 0.25
+    sagittal: 0.25
+  windows:
+    grayscale: [-1000.0, 1000.0]
+    lung: [-1000.0, 400.0]
+    soft: [-160.0, 240.0]
+    wide: [-1000.0, 1500.0]
+    bone: [-500.0, 1500.0]
+  window_jitter:
+    center_hu: 0.0
+    width_fraction: 0.0
+  photometric:
+    brightness: 0.2
+    contrast: 0.2
+    gamma_range: [0.8, 1.2]
+  padding_hu: -1024.0
+  min_slice_body_fraction: 0.01
+  min_body_fraction: 0.05
+  body_threshold_hu: -900.0
+  crop_retries: 8
+
+evaluation:
+  eval_period_iterations: -1
+
+checkpointing:
+  period: 1250
+  max_to_keep: 3

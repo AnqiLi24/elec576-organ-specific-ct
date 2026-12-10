@@ -1,0 +1,9 @@
+include LICENSE
+include DINOV3_LICENSE.md
+include README.md
+include STAGE1_DINOV3.md
+include INFERENCE.md
+include PREPROCESSING.md
+include requirement.txt
+recursive-include dinov2/configs *.yaml
+recursive-include dinov3/configs *.yaml

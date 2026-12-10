@@ -1,0 +1,34 @@
+# Stage 1 is tested with Python 3.11.15 in ct_mllm_blackwell.
+#
+# PyTorch wheels are platform-specific. Keep the Blackwell-compatible stack
+# supplied by ct_mllm_blackwell; these lower bounds must not force a downgrade.
+torch>=2.8.0
+torchvision>=0.23.0
+
+# Volume I/O, affine-aware resampling, and numerical processing.
+numpy>=1.26.4
+scipy>=1.13.1
+nibabel==5.3.3
+h5py>=3.16.0
+Pillow>=11.3.0
+
+# DINOv2 configuration and checkpoint/runtime utilities.
+omegaconf==2.3.0
+fvcore==0.1.5.post20221221
+iopath==0.1.10
+
+# Imported by the bundled DINOv2/DINOv3 packages during model loading.
+pandas==2.2.2
+matplotlib==3.9.4
+tensorboard==2.20.0
+wandb>=0.28.0,<0.29
+
+# Full repository training/evaluation entry points.
+submitit==1.5.4
+torchmetrics==0.10.3
+tqdm==4.67.3
+
+# xformers is intentionally optional and is not required for inference.
+# Organct sets XFORMERS_DISABLED=1 by default. Install a build matching the
+# selected PyTorch/CUDA combination only if memory-efficient attention is
+# explicitly needed.
